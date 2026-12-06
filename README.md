@@ -1,64 +1,70 @@
-# HP LaserJet 1000 на Windows 11 x64
+<p align="center">
+  <img src="docs/banner.svg" alt="HP LaserJet 1000 — 64-bit driver for Windows 10/11" width="100%">
+</p>
 
-![build](https://github.com/Wiksent/hp-lj1000-win11/actions/workflows/build.yml/badge.svg)
+<p align="center">
+  <a href="https://github.com/Wiksent/hp-lj1000-win11/releases/latest"><img src="https://img.shields.io/github/v/release/Wiksent/hp-lj1000-win11?label=release&color=2ea043" alt="release"></a>
+  <a href="https://github.com/Wiksent/hp-lj1000-win11/actions/workflows/build.yml"><img src="https://github.com/Wiksent/hp-lj1000-win11/actions/workflows/build.yml/badge.svg" alt="build"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6" alt="platform">
+  <img src="https://img.shields.io/github/license/Wiksent/hp-lj1000-win11" alt="license">
+  <img src="https://img.shields.io/badge/tested-Windows%2011%2025H2-2ea043" alt="tested">
+</p>
 
-Скрипты сборки, подписи и упаковки 64-битного драйвера для старого лазерного принтера
-**HP LaserJet 1000** (2001 г., host-based, язык ZjStream).
+<p align="center">
+  <b>Русский</b> · <a href="README.en.md">English</a> · <a href="docs/INSTALL.md">Установка</a> · <a href="docs/TROUBLESHOOTING.md">Проблемы</a> · <a href="ATTRIBUTION.md">Атрибуция</a>
+</p>
 
-Официального 64-битного драйвера не существует: HP выпускала только 32-битный драйвер для
-Windows 2000/XP, а на x64 он не работает. Этот проект пересобирает открытый x64-драйвер
-современным компилятором, подписывает пакет локальным сертификатом и собирает обычный
-`.exe`-установщик.
+---
 
-> **Важно:** репозиторий содержит только скрипты и файлы конфигурации. Исходники драйвера
-> здесь не публикуются — `build.ps1` клонирует их из upstream-проекта. Подробности и
-> атрибуция — в [ATTRIBUTION.md](ATTRIBUTION.md).
+HP LaserJet 1000 — лазерный принтер 2001 года, который понимает только **ZjStream** и не имеет
+64-битного драйвера: HP выпускала драйвер лишь для Windows 2000/XP (32-бит). Этот проект
+пересобирает открытый x64-драйвер современным компилятором, подписывает пакет локальным
+сертификатом и собирает обычный `.exe`-установщик — **без перевода часов и без отключения
+Defender**.
 
-## Что делает
+> Репозиторий содержит только скрипты и файлы конфигурации. Исходники драйвера не
+> публикуются: `build.ps1` клонирует их из upstream-проекта. Подробности — в
+> [ATTRIBUTION.md](ATTRIBUTION.md).
 
-- `build.ps1` — клонирует upstream, применяет крошечный патч совместимости и собирает
-  `zjsdrv.dll` (OEM-плагин Unidrv, в пакете называется `zjsJBig.dll`) и `zjsmon.dll`
-  (language monitor) компилятором MSVC из Visual Studio 2022 Build Tools.
-- `package.ps1` — собирает пакет драйвера (`zjs.inf`, `zjs.gpd`, `zjs.ini`, DLL), генерирует
-  каталог `New-FileCatalog`, подписывает его самоподписанным сертификатом и экспортирует
-  сертификат для установки.
-- `installer/build-installer.ps1` — упаковывает всё в один `.exe` через Inno Setup 6.
+## Скачать
 
-Готовый установщик ставит сертификат в доверенные, пакет в DriverStore, регистрирует драйвер,
-создаёт очередь на USB-порту и печатает тестовую страницу.
+| | |
+|---|---|
+| **Установщик** | [HP-LaserJet-1000-Setup.exe](https://github.com/Wiksent/hp-lj1000-win11/releases/latest) (≈2,1 МБ, Windows 10/11 x64) |
+| **Что делает** | сертификат → DriverStore → драйвер → очередь на USB → тестовая страница |
+| **Удаление** | «Установка и удаление программ» → HP LaserJet 1000 (x64) |
 
-## Проверено
+Установщик собирается в GitHub Actions из тега (`v*`) — хеш SHA256 публикуется в описании
+релиза.
 
-На Windows 11 25H2 x64:
+## Возможности
 
-- драйвер собирается и устанавливается (`pnputil` + `Add-PrinterDriver`);
-- Defender на пересобранные DLL не реагирует;
-- тестовая страница формирует корректный ZjStream-поток (начинается с `JZJZ`);
-- установщик проходит цикл «установка → удаление → установка».
+| | |
+|---|---|
+| **Форматы** | A4 (по умолчанию), Letter, Legal, A5 |
+| **Разрешение** | 600×600 и 300×300 dpi |
+| **Печать** | ч/б лазерная, ZjStream |
+| **Драйвер** | Unidrv OEM-плагин + language monitor (PJL/статус) |
+| **Подпись** | самоподписанный сертификат, установщик добавляет его в доверенные |
+| **Совместимость** | Windows 10/11 x64, Hardware ID `USBPRINT\Hewlett-Packardhp_La85C5` |
 
-Печать на бумаге проверяется на реальном принтере — в тестах участвовал только формируемый
-поток данных.
+## Как это работает
 
-## Сборка
-
-Нужно:
-
-- Windows 10/11 x64;
-- [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/downloads/) с workload
-  «C++ Build Tools» и Windows SDK 10.0.26100 (WDK не требуется);
-- PowerShell 5.1 или 7;
-- для `.exe` — [Inno Setup 6](https://jrsoftware.org/isinfo.php).
-
-```powershell
-git clone https://github.com/Wiksent/hp-lj1000-win11.git
-cd hp-lj1000-win11
-
-.\build.ps1                 # клонирует upstream и собирает DLL в build\amd64
-.\package.ps1               # собирает и подписывает пакет в dist\driver
-.\installer\build-installer.ps1   # собирает dist\HP-LaserJet-1000-Setup.exe
+```mermaid
+flowchart LR
+    A[Приложение] --> B[GDI]
+    B --> C[Unidrv + GPD]
+    C --> D["zjsdrv.dll<br/>OEM-плагин"]
+    D --> E["ZjStream<br/>(JBIG)"]
+    E --> F["zjsmon.dll<br/>language monitor"]
+    F --> G[USB]
+    G --> H[HP LaserJet 1000]
 ```
 
-Скрипты можно запускать без прав администратора. Права нужны только при установке драйвера.
+- `build.ps1` — клонирует upstream, применяет 2-строчный патч совместимости и собирает
+  `zjsdrv.dll` (в пакете — `zjsJBig.dll`) и `zjsmon.dll` компилятором MSVC.
+- `package.ps1` — собирает пакет, генерирует каталог `New-FileCatalog` и подписывает его.
+- `installer/build-installer.ps1` — упаковывает всё в один `.exe` (Inno Setup 6).
 
 ## Установка
 
@@ -66,29 +72,53 @@ cd hp-lj1000-win11
 2. Запустить `HP-LaserJet-1000-Setup.exe`, подтвердить UAC.
 3. Дождаться тестовой страницы.
 
-Если принтер подключён позже — запустить установщик ещё раз.
+Если принтер подключён позже — запустить установщик ещё раз: он найдёт принтер и создаст
+очередь. Тихая установка:
 
-Подробности и типичные проблемы — в [docs/INSTALL.md](docs/INSTALL.md) и
-[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+```powershell
+HP-LaserJet-1000-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
+```
 
-## Совместимость
+## Сборка из исходников
 
-- Windows 10/11 x64 (драйвер — Windows x64, Unidrv);
-- форматы: A4 (по умолчанию), Letter, Legal, A5;
-- разрешение: 600×600 и 300×300 dpi;
-- принтер: HP LaserJet 1000 (USB, Hardware ID `USBPRINT\Hewlett-Packardhp_La85C5`).
+Нужно: Windows 10/11 x64, [Visual Studio 2022 Build Tools](https://visualstudio.microsoft.com/downloads/)
+(C++ Build Tools + Windows SDK 10.0.26100), PowerShell 5.1/7, [Inno Setup 6](https://jrsoftware.org/isinfo.php)
+для `.exe`.
+
+```powershell
+git clone https://github.com/Wiksent/hp-lj1000-win11.git
+cd hp-lj1000-win11
+
+.\build.ps1                        # upstream + патч + компиляция → build\amd64
+.\package.ps1                      # пакет + каталог + подпись → dist\driver
+.\installer\build-installer.ps1    # установщик → dist\HP-LaserJet-1000-Setup.exe
+```
+
+Права администратора для сборки не нужны.
+
+## Проверено
+
+- Windows 11 25H2 x64: установка, удаление, повторная установка — успешно;
+- тестовая страница формирует ZjStream-поток (начинается с `JZJZ`);
+- Defender на пересобранные DLL не реагирует (в отличие от старых бинарников 2011 г.).
+
+## Частые проблемы
+
+- `Ошибка 5: Отказано в доступе` при создании `is-*.tmp` → файл запущен из папки с Low-меткой;
+  скопируйте `.exe` в «Загрузки» или выполните `icacls <файл> /setintegritylevel Medium`.
+- Включён «Windows protected print mode» → выключите, иначе V3-драйвер не установится.
+- SmartScreen «Неизвестный издатель» → «Подробнее» → «Выполнить всё равно».
+
+Полный список — в [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 ## Атрибуция
 
-Проект основан на работе [hangyu1987/hplj1000x64](https://github.com/hangyu1987/hplj1000x64)
-(исходники x64-драйвера) и на примере `Bitmap Driver` из Microsoft WDK (Unidrv OEM-плагин).
-Полный список — в [ATTRIBUTION.md](ATTRIBUTION.md).
-
-Скрипты и файлы этого репозитория распространяются по лицензии MIT (см. [LICENSE](LICENSE)),
-кроме файлов, перечисленных в ATTRIBUTION.md.
+Основа — [hangyu1987/hplj1000x64](https://github.com/hangyu1987/hplj1000x64) (исходники
+x64-драйвера) и пример `Bitmap Driver` из Microsoft WDK. Полный список, лицензии и границы
+использования — в [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Дисклеймер
 
 Проект не связан с HP и Microsoft. Драйвер не поддерживается производителем, поставляется
-«как есть», без гарантий. Сертификат самоподписанный — устанавливайте его в доверенные
-только если понимаете, что делаете. Используйте на свой риск.
+«как есть», без гарантий. Сертификат самоподписанный — устанавливайте его в доверенные только
+если понимаете, что делаете. Используйте на свой риск.

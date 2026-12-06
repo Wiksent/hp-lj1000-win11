@@ -1,0 +1,59 @@
+name: Проблема с драйвером
+description: Установка, печать или удаление драйвера HP LaserJet 1000 (x64)
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Чем больше деталей — тем быстрее разберёмся.
+        Логи лежат в `%ProgramData%\HP_LJ1000_install.log` и `%ProgramData%\HP_LJ1000_status.txt`.
+
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      description: Вывод `winver` (например, Windows 11 25H2, сборка 26200)
+      placeholder: Windows 11 25H2, 26200
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: На каком этапе проблема
+      options:
+        - Установка .exe
+        - Сборка из исходников
+        - Создание очереди / порт
+        - Печать (тестовая страница)
+        - Удаление
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Текст ошибки, код, что делали
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи
+      description: Вставьте хвост `HP_LJ1000_install.log` и `HP_LJ1000_status.txt`
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: printer
+    attributes:
+      label: Принтер
+      description: Модель и как подключён (USB, хаб, порт)
+      placeholder: HP LaserJet 1000, USB напрямую
+    validations:
+      required: false
