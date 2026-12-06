@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="HP LaserJet 1000 — 64-bit driver for Windows 10/11" width="100%">
+  <img src="docs/banner.png" alt="HP LaserJet 1000 — 64-bit driver for Windows 10/11" width="100%">
 </p>
 
 <p align="center">
