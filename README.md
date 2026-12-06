@@ -1,5 +1,7 @@
 # HP LaserJet 1000 на Windows 11 x64
 
+![build](https://github.com/Wiksent/hp-lj1000-win11/actions/workflows/build.yml/badge.svg)
+
 Скрипты сборки, подписи и упаковки 64-битного драйвера для старого лазерного принтера
 **HP LaserJet 1000** (2001 г., host-based, язык ZjStream).
 

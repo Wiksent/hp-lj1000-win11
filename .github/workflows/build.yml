@@ -1,0 +1,55 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build driver DLLs
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./build.ps1
+
+      - name: Package and sign
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./package.ps1
+
+      - name: Build installer
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./installer/build-installer.ps1
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HP-LaserJet-1000-Setup
+          path: dist/HP-LaserJet-1000-Setup.exe
+
+      - name: Prepare release body
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/HP-LaserJet-1000-Setup.exe -Algorithm SHA256).Hash
+          $body = Get-Content docs/RELEASE_NOTES.md -Raw
+          $body += "`n`n**SHA256:** ``$hash`` (сборка из этого тега)`n"
+          $body | Out-File -FilePath release_body.md -Encoding utf8
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release_body.md
+          files: dist/HP-LaserJet-1000-Setup.exe
