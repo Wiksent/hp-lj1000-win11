@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Область действия лицензии / Scope
-
-Эта лицензия распространяется на скрипты, установщик и документацию,
-написанные авторами этого репозитория.
-
-Она НЕ распространяется на:
-  - исходный код upstream-проекта hangyu1987/hplj1000x64 (лицензия не указана,
-    права принадлежат автору; код не публикуется в этом репозитории);
-  - примеры Microsoft WDK (распространяются по лицензии Microsoft);
-  - файлы driver/zjs.inf, driver/zjs.gpd, driver/zjs.ini, являющиеся
-    производными от примера Microsoft WDK и пакета upstream.
-
-Подробности — в ATTRIBUTION.md.
