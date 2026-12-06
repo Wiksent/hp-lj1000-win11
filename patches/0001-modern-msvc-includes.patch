@@ -1,0 +1,16 @@
+diff --git a/zjsdrv/precomp.h b/zjsdrv/precomp.h
+index 8210274..58dc382 100644
+--- a/zjsdrv/precomp.h
++++ b/zjsdrv/precomp.h
+@@ -25,9 +25,11 @@
+ #include <WINBASE.H>
+ #include <WINGDI.H>
+ #include <WINDDI.H>
++#include <WINDDIUI.H>
+ #include <TCHAR.H>
+ #include <EXCPT.H>
+ #include <ASSERT.H>
++#include <COMPSTUI.H>
+ #include <PRINTOEM.H>
+ #include <INTSAFE.H>
+ #include <DRIVERSPECS.H>

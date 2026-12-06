@@ -1,0 +1,48 @@
+; ZJS.INF
+; HP LaserJet 1000 (ZJS / host-based) x64 driver — community rebuild.
+; Original: "ZJS L0 Printer" INF on the WDK Unidrv sample,
+; rebuilt with modern MSVC/WDK and re-signed for local use.
+
+[Version]
+Signature="$Windows NT$"
+Provider="HP LaserJet 1000 (rebuild)"
+LayoutFile=ntprint.inf
+ClassGUID={4D36E979-E325-11CE-BFC1-08002BE10318}
+Class=Printer
+DriverVer=12/06/2026,1.3.0.0
+CatalogFile.NtAMD64 = zjsprinter_AMD64.cat
+
+[Manufacturer]
+"HP" = HPModels, NTamd64
+
+[HPModels.NTamd64]
+"HP LaserJet 1000" = hp1000USB, USBPRINT\Hewlett-Packardhp_La85C5
+
+[hp1000USB]
+CopyFiles=@ZJS.GPD,@ZJS.INI,@ZJSJBIG.DLL
+CopyFiles=ZJSMON.DLL
+DataFile=ZJS.GPD
+DataSection=UNIDRV_DATA
+Include=ntprint.inf
+Needs=UNIDRV.OEM,UNIDRV_DATA
+LanguageMonitor = ZJS Language Monitor,ZJSMON.DLL
+
+[ZJSMON.DLL]
+ZJSMON.DLL,,,0x00000020
+
+[SourceDisksNames]
+100 = %OEMSample%
+
+[SourceDisksFiles]
+ZJS.GPD = 100
+ZJS.INI = 100
+
+[SourceDisksFiles.amd64]
+zjsjbig.dll = 100,zjs\amd64
+zjsmon.dll  = 100,zjs\amd64
+
+[DestinationDirs]
+DefaultDestDir=66000
+
+[Strings]
+OEMSample="HP LaserJet 1000 Driver Disk"

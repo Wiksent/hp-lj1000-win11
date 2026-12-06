@@ -1,0 +1,32 @@
+# upstream-исходники (клонируются build.ps1, не публикуются)
+upstream/
+
+# результаты сборки
+build/
+dist/
+installer/payload/driver/
+installer/payload/hp1000-rebuild.cer
+installer/payload/*.cat
+
+# артефакты компилятора
+*.obj
+*.res
+*.exp
+*.lib
+*.pdb
+*.ilk
+*.log
+
+# каталоги и сертификаты
+*.cat
+*.cer
+
+# VS
+.vs/
+*.user
+*.suo
+
+# прочее
+Thumbs.db
+desktop.ini
+build_tmp.bat
